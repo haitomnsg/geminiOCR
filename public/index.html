@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nepal Citizenship OCR -> Gemini</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width:900px; margin:40px auto; padding:20px; }
+    label { display:block; margin-top:12px }
+    #result { white-space:pre-wrap; background:#f7f7f7; padding:12px; border-radius:4px; margin-top:12px; }
+    .hint { color:#666; font-size:0.9em }
+  </style>
+</head>
+<body>
+  <h1>Nepal Citizenship OCR → Gemini</h1>
+  <p class="hint">Upload a Nepal citizenship document image (photo or scan). The server will forward the image and the OCR prompt to your configured Gemini endpoint and return the extracted JSON fields.</p>
+
+  <form id="uploadForm">
+    <label>Document image (jpg/png):
+      <input type="file" name="document" id="documentInput" accept="image/*" required />
+    </label>
+
+    <label>Optional model name (if your endpoint needs it):
+      <input type="text" id="modelInput" placeholder="e.g. gemini-1.0" />
+    </label>
+
+    <button type="submit">Upload & Extract</button>
+  </form>
+
+  <div id="status"></div>
+  <h3>Result</h3>
+  <div id="result">No result yet.</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
