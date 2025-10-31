@@ -47,7 +47,27 @@ cd "C:\Users\Haitomns\Downloads\ocr"
 npm install
 ```
 
-2. Set environment variables (PowerShell example). Replace placeholders with your actual values.
+2. Configure environment variables. You can either set them in your shell (PowerShell example below) or create a `.env` file in the project root (recommended for local testing).
+
+Option A — create a `.env` file (recommended):
+
+1. Copy the example file:
+
+```powershell
+cp .env.example .env
+```
+
+2. Edit `.env` and fill in your values (example):
+
+```
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY_HERE
+GEMINI_ENDPOINT=https://your.gemini.endpoint/forward
+GEMINI_MODEL=gemini-2.5-flash
+```
+
+The server uses `dotenv` to load `.env` when it starts.
+
+Option B — set environment variables in PowerShell for the current session:
 
 ```powershell
 $env:GEMINI_API_KEY = "YOUR_GEMINI_API_KEY"

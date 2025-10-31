@@ -1,3 +1,5 @@
+// Load environment variables from .env if present
+require('dotenv').config();
 const express = require('express');
 const multer = require('multer');
 const axios = require('axios');
@@ -33,7 +35,7 @@ app.post('/api/ocr', upload.single('document'), async (req, res) => {
     if (!GEMINI_ENDPOINT || !GEMINI_API_KEY) {
       // If not configured, return a helpful message and a mock output example
       return res.status(400).json({
-        error: 'GEMINI_ENDPOINT and/or GEMINI_API_KEY not set in environment variables. See README for setup.',
+        error: 'GEMINI_ENDPOINT and/or GEMINI_API_KEY not set. Create a .env file with GEMINI_API_KEY, GEMINI_ENDPOINT and optionally GEMINI_MODEL. See README.md for details.',
         example_request_body: {
           prompt: OCR_PROMPT,
           image_base64: dataUrl,
@@ -42,10 +44,13 @@ app.post('/api/ocr', upload.single('document'), async (req, res) => {
       });
     }
 
+    // allow model override from the form (client may pass a model field)
+    const chosenModel = (req.body && req.body.model) ? req.body.model : (GEMINI_MODEL || undefined);
+
     const forwardBody = {
       prompt: OCR_PROMPT,
       image_base64: dataUrl,
-      model: GEMINI_MODEL || undefined
+      model: chosenModel
     };
 
     const headers = {
